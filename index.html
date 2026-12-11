@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="es-MX" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gigio's Pizzeria · Pizza estilo romana a domicilio en Tlajomulco</title>
+<meta name="description" content="Pizza estilo romana de masa delgada y doradita con tu ingrediente favorito. Arrachera, costillas y aguas del día. Servicio a domicilio. Pide por WhatsApp.">
+<meta name="theme-color" content="#05241C">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Gigio's Pizzeria">
+<meta property="og:title" content="Gigio's Pizzeria · Pizza estilo romana a domicilio">
+<meta property="og:description" content="Masa delgada, doradita y deli. Arma tu pizza o elige tu sabor y pide por WhatsApp. Buen sabor, siempre…">
+<meta property="og:image" content="assets/img/og-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gigio's Pizzeria · Pizza estilo romana a domicilio">
+<meta name="twitter:description" content="Masa delgada, doradita y deli. Pide por WhatsApp. Buen sabor, siempre…">
+<meta name="twitter:image" content="assets/img/og-logo.jpg">
+<link rel="icon" href="assets/logo.jpg" type="image/jpeg">
+<link rel="apple-touch-icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Caveat+Brush&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+/* Estado inicial: solo si hay JS se activan los estados ocultos y el cargador */
+(function(){var h=document.documentElement,rm=matchMedia('(prefers-reduced-motion: reduce)').matches,c='js cargando';
+if(!rm&&innerHeight>=360)c+=' scrub';if(rm)c+=' rm';if(!rm&&innerHeight>=360&&innerWidth>=900)c+=' pin';h.className=c;})();
+</script>
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Gigio's Pizzeria","servesCuisine":"Pizza","telephone":"+523317163161","slogan":"Buen sabor, siempre…","address":{"@type":"PostalAddress","streetAddress":"Lázaro Cárdenas 78, Col. El Refugio","addressLocality":"Tlajomulco de Zúñiga","addressRegion":"Jalisco","addressCountry":"MX" }
+}
+</script>
+</head>
+<body>
+
+<!-- ================= CARGADOR ================= -->
+<div id="cargador" role="status" aria-label="Cargando Gigio's Pizzeria">
+  <div class="cg-centro">
+    <svg class="cg-svg" viewBox="-110 -110 220 220" aria-hidden="true">
+      <circle class="cg-pista" r="70" fill="none"/>
+      <circle class="cg-anillo" id="cg-anillo" r="70" fill="none" transform="rotate(-90)"/>
+      <g id="cg-cunas"></g>
+    </svg>
+    <img class="cg-logo" src="assets/logo.jpg" width="120" height="120" alt="Logotipo de Gigio's Pizzeria">
+  </div>
+  <p class="cg-num mono">ENCENDIENDO EL HORNO · <span id="cg-num">000</span>%</p>
+  <p class="cg-lema">Buen sabor, siempre…</p>
+</div>
+
+<div id="progreso" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"></div>
+
+<!-- ================= ENCABEZADO ================= -->
+<header id="encabezado" class="enc">
+  <div class="enc-in">
+    <a class="marca" href="#inicio" aria-label="Gigio's Pizzeria, ir al inicio">
+      <img src="assets/logo.jpg" width="44" height="44" alt="Logotipo de Gigio's Pizzeria" decoding="async">
+      <span>Gigio's</span>
+    </a>
+    <nav class="enc-nav" aria-label="Navegación principal">
+      <a href="#carta">Carta</a>
+      <a href="#armador">Armador</a>
+      <a href="#pedir">Cómo pedir</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+    <a class="btn btn-p btn-sm" data-wa data-msg="Hola Gigio's, quiero hacer un pedido" href="#contacto">Quiero mi pizza</a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div id="menu" class="menu" aria-hidden="true">
+  <nav aria-label="Menú móvil">
+    <a href="#carta" style="--i:0">Carta</a>
+    <a href="#sabores" style="--i:1">Sabores</a>
+    <a href="#armador" style="--i:2">Armador</a>
+    <a href="#pedir" style="--i:3">Cómo pedir</a>
+    <a href="#ubicacion" style="--i:4">Ubicación</a>
+  </nav>
+  <p class="menu-pie mono">Buen sabor, siempre…</p>
+</div>
+
+<main id="top">
+
+<!-- ================= 1 · HERO ================= -->
+<section class="hero" id="inicio" aria-labelledby="t-hero">
+  <div class="hero-bg" aria-hidden="true">
+    <canvas id="brasas"></canvas>
+  </div>
+  <div class="hero-grid wrap">
+    <div class="hero-vis" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="foco" id="foco"></div>
+      <div class="hp-scroll" id="hp-scroll">
+        <div class="hp-tilt" id="hp-tilt">
+          <svg class="hero-ring" viewBox="0 0 400 400"><defs><path id="anillo" d="M200 200m-178 0a178 178 0 1 1 356 0a178 178 0 1 1-356 0"/></defs><text><textPath href="#anillo" textLength="1112" lengthAdjust="spacing">PIZZA ESTILO ROMANA ✦ MASA DELGADA DORADITA ✦ BUEN SABOR, SIEMPRE ✦ PIZZA ESTILO ROMANA ✦ MASA DELGADA DORADITA ✦ </textPath></text></svg>
+          <div class="hp-spin">
+            <svg class="pizza flota" id="p-hero" data-pizza='{"s":11,"i":["peperoni","champinon","aceituna","pimiento","jalapeno"],"deco":true}' viewBox="-300 -300 600 600"><circle r="285" fill="#E8B456"/></svg>
+          </div>
+        </div>
+      </div>
+      <span class="etq etq-1 flota-t">Masa delgada</span>
+      <span class="etq etq-2 flota-t">12 ingredientes</span>
+      <span class="etq etq-3 flota-t">A domicilio</span>
+    </div>
+
+    <div class="hero-txt" id="hero-txt">
+      <p class="hero-etq mono"><i class="punto"></i> PIZZERÍA · FRENTE A LA PLAZA DEL REFUGIO</p>
+      <p class="hero-lema">Buen sabor, siempre…</p>
+      <h1 id="t-hero"><span class="wm"><span class="wd" style="--w:0">Pizza</span></span> <span class="wm"><span class="wd" style="--w:1">estilo</span></span> <span class="wm"><span class="wd" style="--w:2">romana,</span></span> <span class="wm"><span class="wd" style="--w:3">delgada</span></span> <span class="wm"><span class="wd" style="--w:4">y</span></span> <span class="pincel"><span class="wm"><span class="wd" style="--w:5">doradita,</span></span></span> <span class="wm"><span class="wd" style="--w:6">y</span></span> <span class="wm"><span class="wd" style="--w:7">deli.</span></span></h1>
+      <p class="hero-sub">Masa delgada que cruje, tu ingrediente favorito y servicio a domicilio. Escríbenos por WhatsApp y empieza lo bueno.</p>
+      <div class="hero-cta">
+        <a class="btn btn-p" data-wa data-msg="Hola Gigio's, estoy listo para pedir mi pizza" href="#contacto">Estoy listo, quiero mi pizza</a>
+        <a class="btn btn-s btn-s--osc" href="#armador">Armar la mía</a>
+      </div>
+      <ul class="chips" aria-label="Tamaños y precios">
+        <li class="chip"><b>25 cm</b> · $120</li>
+        <li class="chip"><b>35 cm</b> · $180</li>
+        <li class="chip"><b>41 cm</b> · $220</li>
+      </ul>
+    </div>
+  </div>
+
+  <a class="scroll-pista" href="#idea" aria-label="Desliza para ver más">
+    <svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true"><path d="M20 4 L34 34 Q20 40 6 34 Z" fill="#FFD21F"/><circle cx="17" cy="24" r="3" fill="#E2412A"/><circle cx="23" cy="29" r="2.4" fill="#E2412A"/></svg>
+    <span class="mono">Desliza</span>
+  </a>
+
+  <div class="cintas" aria-hidden="true">
+    <div class="cinta cinta--b"><div class="tr"><span>PIZZA ESTILO ROMANA ✦ ARMA TU PIZZA ✦ ESPECIALIDAD DE ARRACHERA ✦ COSTILLAS CON PAPAS GAJO ✦ AGUAS DEL DÍA ✦ SERVICIO A DOMICILIO ✦ </span></div></div>
+    <div class="cinta cinta--a"><div class="tr"><span>PIZZA ESTILO ROMANA ✦ ARMA TU PIZZA ✦ ESPECIALIDAD DE ARRACHERA ✦ COSTILLAS CON PAPAS GAJO ✦ AGUAS DEL DÍA ✦ SERVICIO A DOMICILIO ✦ </span></div></div>
+  </div>
+</section>
+
+<!-- ================= 2 · MANIFIESTO ================= -->
+<section class="sec manif" id="idea" aria-labelledby="t-idea" style="--prev:var(--noche)">
+  <div class="wrap manif-grid">
+    <p class="mono manif-etq" id="t-idea">01 / LA IDEA</p>
+    <div class="manif-cuerpo">
+      <p class="manif-txt" id="manif-txt">No hacemos pizzas pesadas. Hacemos pizza estilo romana: masa <span class="mk pincel">delgada</span>, <span class="mk pincel">doradita</span> y crujiente, con <span class="mk pincel">tu ingrediente</span> favorito, ese que de verdad se te antoja. Del horno a tu mesa, con buen sabor, siempre.</p>
+      <a class="btn btn-p rev" data-wa data-msg="Hola Gigio's, quiero probar su pizza estilo romana" href="#contacto">Sí, quiero probarla</a>
+    </div>
+    <div class="insignia" aria-hidden="true">
+      <svg viewBox="0 0 200 200"><defs><path id="anillo2" d="M100 100m-88 0a88 88 0 1 1 176 0a88 88 0 1 1-176 0"/></defs><text><textPath href="#anillo2" textLength="548" lengthAdjust="spacing">BUEN SABOR, SIEMPRE ✦ BUEN SABOR, SIEMPRE ✦ BUEN SABOR, SIEMPRE ✦ </textPath></text></svg>
+      <img src="assets/logo.jpg" width="150" height="150" alt="" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3 · ANATOMÍA ================= -->
+<section class="sec ana" id="anatomia" aria-labelledby="t-ana" style="--prev:var(--crema)">
+  <div class="ana-stage" id="ana-stage">
+    <header class="ana-head">
+      <p class="mono">02 / ANATOMÍA DE UNA ROMANA</p>
+      <h2 id="t-ana">Así se arma una pizza que se oye al morderla</h2>
+    </header>
+
+    <div class="ana-3d" id="ana-3d" role="img" aria-label="Ilustración en 3D de una pizza armándose por capas: masa, salsa, queso, ingredientes y horneado">
+      <div class="ana-halo" id="ana-halo"></div>
+      <div class="ana-plano" id="ana-plano">
+        <div class="ana-sombra"></div>
+        <svg class="pizza pl" id="p-ana-masa" style="--z:0px" data-pizza='{"s":5,"capas":["masa"],"i":[]}' viewBox="-300 -300 600 600"><circle r="285" fill="#E8B456"/></svg>
+        <svg class="pizza pl" id="p-ana-salsa" style="--z:16px" data-pizza='{"s":5,"capas":["salsa"],"i":[]}' viewBox="-300 -300 600 600"><circle r="246" fill="#D4402B"/></svg>
+        <svg class="pizza pl" id="p-ana-queso" style="--z:30px" data-pizza='{"s":5,"capas":["queso"],"i":[]}' viewBox="-300 -300 600 600"><circle r="236" fill="#F6C453"/></svg>
+        <svg class="pizza pl" id="p-ana-ing" style="--z:44px" data-pizza='{"s":5,"capas":["ings","cortes"],"i":["peperoni","jamon","champinon","aceituna","pimiento","salami"]}' viewBox="-300 -300 600 600"></svg>
+        <svg class="pizza pl" id="p-ana-tuesta" style="--z:52px" data-pizza='{"s":5,"capas":["tuesta"],"i":[]}' viewBox="-300 -300 600 600"></svg>
+      </div>
+      <div class="ana-sello" id="ana-sello"><span class="pincel"><b>DELI</b></span></div>
+    </div>
+
+    <div class="ana-info">
+      <div class="ana-meta">
+        <div class="ana-cnt mono" aria-hidden="true"><b id="ana-n">01</b> / 05</div>
+        <ol class="riel" id="riel" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
+      </div>
+      <div class="ana-pasos" id="ana-pasos">
+        <article class="paso on"><p class="mono">PASO 01</p><h3>Masa delgada</h3><p>Estilo romana: delgada, doradita y con ese crujido que se escucha. Sin pesadez, con todo el sabor.</p></article>
+        <article class="paso"><p class="mono">PASO 02</p><h3>Salsa</h3><p>La base que lo une todo. Una capa justa para que cada ingrediente brille.</p></article>
+        <article class="paso"><p class="mono">PASO 03</p><h3>Queso</h3><p>Queso que se estira en cada rebanada. Sí, ese hilo que no se acaba.</p></article>
+        <article class="paso"><p class="mono">PASO 04</p><h3>Tu ingrediente favorito</h3><p>Salami, peperoni, jamón, tocino, chorizo, piña, jalapeño… tú decides qué sube a tu pizza.</p></article>
+        <article class="paso"><p class="mono">PASO 05</p><h3>Del horno a tu mesa</h3><p>Doradita y deli. Lista para llegar a tu puerta con nuestro servicio a domicilio.</p>
+          <a class="btn btn-p" data-wa data-msg="Hola Gigio's, ya se me antojó, quiero pedir una pizza" href="#contacto">Ya se me antojó, quiero la mía</a></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4 · TAMAÑOS ================= -->
+<section class="sec tam-sec" id="tamanos" aria-labelledby="t-tam" style="--prev:var(--noche)">
+  <div class="wrap">
+    <p class="mono etq-sec rev">03 / TAMAÑOS</p>
+    <h2 id="t-tam" class="rev">Elige tu tamaño. Todos con masa <span class="pincel">romana</span>.</h2>
+    <div class="tam-grid" data-stag="140">
+      <article class="tam rev tilt" data-tilt="8">
+        <div class="tam-vis"><div class="circ" style="--w:61%"><svg class="pizza giro" data-pizza='{"s":21,"i":["peperoni"]}' viewBox="-300 -300 600 600" role="img" aria-label="Ilustración de pizza chica de 25 cm"><circle r="285" fill="#E8B456"/></svg></div></div>
+        <div class="cota" style="--w:61%"><span class="mono">Ø 25 cm</span></div>
+        <h3>Chica</h3>
+        <p class="mono tam-med">25 cm · personal</p>
+        <p class="tam-fr">Para ti solito(a)</p>
+        <p class="precio">$<span data-cuenta="120">120</span></p>
+        <a class="btn btn-p" data-wa data-msg="Hola Gigio's, quiero una pizza Chica (25 cm)" href="#contacto">Quiero la chica</a>
+      </article>
+      <article class="tam rev tilt" data-tilt="8">
+        <div class="tam-vis"><div class="circ" style="--w:85%"><svg class="pizza giro" data-pizza='{"s":22,"i":["peperoni","jalapeno"]}' viewBox="-300 -300 600 600" role="img" aria-label="Ilustración de pizza mediana de 35 cm"><circle r="285" fill="#E8B456"/></svg></div></div>
+        <div class="cota" style="--w:85%"><span class="mono">Ø 35 cm</span></div>
+        <h3>Mediana</h3>
+        <p class="mono tam-med">35 cm</p>
+        <p class="tam-fr">Para compartir (o no)</p>
+        <p class="precio">$<span data-cuenta="180">180</span></p>
+        <a class="btn btn-p" data-wa data-msg="Hola Gigio's, quiero una pizza Mediana (35 cm)" href="#contacto">Quiero la mediana</a>
+      </article>
+      <article class="tam rev tilt" data-tilt="8">
+        <div class="tam-vis"><div class="circ" style="--w:100%"><svg class="pizza giro" data-pizza='{"s":23,"i":["peperoni","jalapeno","pina"]}' viewBox="-300 -300 600 600" role="img" aria-label="Ilustración de pizza grande de 41 cm"><circle r="285" fill="#E8B456"/></svg></div></div>
+        <div class="cota" style="--w:100%"><span class="mono">Ø 41 cm</span></div>
+        <h3>Grande</h3>
+        <p class="mono tam-med">41 cm</p>
+        <p class="tam-fr">La que junta a la familia</p>
+        <p class="precio">$<span data-cuenta="220">220</span></p>
+        <a class="btn btn-p" data-wa data-msg="Hola Gigio's, quiero una pizza Grande (41 cm)" href="#contacto">Quiero la grande</a>
+      </article>
+    </div>
+    <p class="mono tam-nota rev">Pizza estilo romana con tu ingrediente favorito.</p>
+  </div>
+</section>
+
+<!-- ================= 5 · LA CARTA (BENTO) ================= -->
+<section class="sec carta" id="carta" aria-labelledby="t-carta" style="--prev:var(--crema)">
+  <div class="wrap">
+    <p class="mono etq-sec rev">04 / LA CARTA</p>
+    <h2 id="t-carta" class="rev">La carta completa. <span class="pincel">Sin letras chiquitas.</span></h2>
+    <div class="bento" data-stag="80">
+      <article class="bcard bc-a rev tilt" data-tilt="3">
+        <div class="bc-txt">
+          <h3>Pizza estilo Romana</h3>
+          <p>Masa delgada doradita, deli</p>
+          <ul class="pildoras">
+            <li>★ Hawaiana</li><li>★ Italiana</li><li>★ Mexicana</li><li>★ Peperoni</li><li>★ Vegetariana</li><li>★ Carnes frías</li>
+          </ul>
+          <p class="mono bc-precios">Chica <b>$120</b> · Mediana <b>$180</b> · Grande <b>$220</b></p>
+        </div>
+        <div class="mask bc-foto bc-foto--a"><img src="assets/img/pizza-romana.jpg" width="225" height="190" alt="Pizza estilo romana, delgada y doradita, de la carta de Gigio's" loading="lazy" decoding="async"></div>
+      </article>
+      <article class="bcard bc-b rev tilt" data-tilt="3">
+        <div class="bc-txt">
+          <h3>Especialidad de arrachera</h3>
+          <p class="mono">Gde. $<span data-cuenta="290">290</span> | Med. $<span data-cuenta="250">250</span></p>
+          <a class="btn btn-d btn-sm" data-wa data-msg="Hola Gigio's, quiero pedir la arrachera" href="#contacto">Pedir la arrachera</a>
+        </div>
+        <div class="mask bc-foto bc-foto--b"><img src="assets/img/arrachera.jpg" width="205" height="175" alt="Pizza especialidad de arrachera de Gigio's" loading="lazy" decoding="async"></div>
+      </article>
+      <article class="bcard bc-c rev tilt" data-tilt="3">
+        <div class="bc-txt">
+          <h3>Costillas con papas gajo</h3>
+          <p>500 g y 300 g, con aderezos</p>
+          <p class="bc-precio">$<span data-cuenta="200">200</span></p>
+          <a class="btn btn-p btn-sm" data-wa data-msg="Hola Gigio's, quiero pedir las costillas con papas gajo" href="#contacto">Quiero mis costillas</a>
+        </div>
+        <div class="mask bc-foto bc-foto--c"><img src="assets/img/costillas.jpg" width="300" height="225" alt="Costillas con papas gajo y aderezos" loading="lazy" decoding="async"></div>
+      </article>
+      <article class="bcard bc-d rev tilt" data-tilt="3">
+        <h3>O arma tu pizza</h3>
+        <p>Con tu ingrediente favorito</p>
+        <div class="mq" aria-label="Ingredientes disponibles: salami, salchicha, peperoni, jamón, tocino, chorizo, piña, cebolla, pimiento, champiñón, jalapeño y aceituna negra">
+          <div class="mq-fila" aria-hidden="true"><div class="mq-track"><span>Salami</span><span>Salchicha</span><span>Peperoni</span><span>Jamón</span><span>Tocino</span><span>Chorizo</span></div></div>
+          <div class="mq-fila mq-inv" aria-hidden="true"><div class="mq-track"><span>Piña</span><span>Cebolla</span><span>Pimiento</span><span>Champiñón</span><span>Jalapeño</span><span>Aceituna negra</span></div></div>
+        </div>
+        <a class="btn btn-p btn-sm" href="#armador">Armar la mía</a>
+      </article>
+      <article class="bcard bc-e rev tilt" data-tilt="3">
+        <div class="bc-txt">
+          <h3>Aguas, sabores del día</h3>
+          <p class="bc-precio">$<span data-cuenta="30">30</span></p>
+        </div>
+        <div class="mask bc-foto bc-foto--e"><img src="assets/img/aguas.jpg" width="190" height="110" alt="Aguas frescas de sabores del día" loading="lazy" decoding="async"></div>
+      </article>
+      <article class="bcard bc-f rev tilt" data-tilt="3">
+        <svg class="moto-ico" viewBox="0 0 120 70" aria-hidden="true">
+          <g class="lineas"><path d="M2 22h26M6 34h22M0 46h24" stroke="#FFD21F" stroke-width="3" stroke-linecap="round"/></g>
+          <g class="moto-cuerpo">
+            <path d="M46 40l14-20h16l8 12h14" fill="none" stroke="#FFF6DC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M52 40h28l8-8" fill="none" stroke="#FFD21F" stroke-width="5" stroke-linecap="round"/>
+            <rect x="58" y="10" width="22" height="9" rx="3" fill="#FFD21F"/>
+            <circle cx="66" cy="12" r="0" fill="#E2412A"/>
+          </g>
+          <g class="rueda"><circle cx="46" cy="52" r="11" fill="none" stroke="#FFF6DC" stroke-width="4"/><path d="M46 44v16M38 52h16" stroke="#FFD21F" stroke-width="2.5"/></g>
+          <g class="rueda"><circle cx="100" cy="52" r="11" fill="none" stroke="#FFF6DC" stroke-width="4"/><path d="M100 44v16M92 52h16" stroke="#FFD21F" stroke-width="2.5"/></g>
+        </svg>
+        <h3>Servicio a domicilio</h3>
+        <p>Pedidos por WhatsApp o teléfono</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6 · CARTA ABIERTA ================= -->
+<section class="sec cab" id="carta-abierta" aria-labelledby="t-cab" style="--prev:var(--crema-2)">
+  <div class="cab-stage" id="cab-stage">
+    <div class="cab-glow" id="cab-glow" aria-hidden="true"></div>
+    <div class="cab-txt">
+      <p class="mono etq-sec">05 / LA CARTA, EN GRANDE</p>
+      <div class="cab-t cab-t1">
+        <h2 id="t-cab">Toda la carta, de un vistazo.</h2>
+      </div>
+      <div class="cab-t cab-t2" aria-hidden="false">
+        <h2 class="h2-alt">Y los tamaños, clarito.</h2>
+      </div>
+      <p class="cab-p">Costillas, arrachera, aguas del día y pizzas estilo romana, con precios a la vista.</p>
+      <div class="cab-btns">
+        <a class="btn btn-p" data-wa data-msg="Hola Gigio's, ya vi la carta y quiero hacer un pedido" href="#contacto">Pedir desde la carta</a>
+        <button class="btn btn-s btn-s--osc" type="button" id="abrir-carta">Ver la carta en grande</button>
+      </div>
+    </div>
+    <div class="cab-pos">
+      <div class="carta-card" id="carta-card">
+        <div class="cara cara-f">
+          <img src="assets/img/carta-completa.jpg" width="739" height="1053" alt="Carta completa de Gigio's: pizzas estilo romana, arrachera, costillas con papas gajo y aguas del día" loading="lazy" decoding="async">
+          <span class="llam" style="left:28%;top:27%"><i></i>Costillas · $200</span>
+          <span class="llam" style="left:66%;top:63%"><i></i>Arrachera Gde. $290</span>
+          <span class="llam" style="left:80%;top:20%"><i></i>Aguas · $30</span>
+        </div>
+        <div class="cara cara-d">
+          <img src="assets/img/menu-pizzas.jpg" width="1072" height="1600" alt="Carta de tamaños y precios de las pizzas estilo romana sobre una mesa de madera" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+  </div>
+  <dialog id="dlg-carta" aria-label="Carta de Gigio's en grande">
+    <button type="button" class="dlg-x" id="dlg-x" aria-label="Cerrar">✕</button>
+    <div class="dlg-imgs">
+      <img src="assets/img/carta-completa.jpg" width="739" height="1053" alt="Carta completa de Gigio's en tamaño grande" loading="lazy" decoding="async">
+      <img src="assets/img/menu-pizzas.jpg" width="1072" height="1600" alt="Tamaños y precios de las pizzas estilo romana en tamaño grande" loading="lazy" decoding="async">
+    </div>
+  </dialog>
+</section>
+
+<!-- ================= 7 · SABORES ================= -->
+<section class="sec sab" id="sabores" aria-labelledby="t-sab" style="--prev:var(--noche)">
+  <div class="sab-stage" id="sab-stage">
+    <div class="sab-top wrap">
+      <div>
+        <p class="mono etq-sec">06 / SABORES DE LA CASA</p>
+        <h2 id="t-sab">Seis sabores de la casa. <span class="pincel2">Una sola decisión difícil.</span></h2>
+      </div>
+      <div class="sab-cnt mono" aria-hidden="true"><b id="sab-n">01</b> / 06<i class="sab-barra"><u id="sab-barra"></u></i></div>
+    </div>
+    <div class="sab-carril" id="sab-carril" tabindex="0" aria-label="Sabores de la casa, desliza horizontalmente">
+      <div class="sab-track" id="sab-track">
+        <article class="sab-card sc-1"><span class="num-g" aria-hidden="true">1</span>
+          <div class="sab-pz"><svg class="pizza giro" data-pizza='{"s":31,"i":["jamon","pina"]}' viewBox="-300 -300 600 600" role="img" aria-label="Ilustración referencial de pizza Hawaiana"><circle r="285" fill="#E8B456"/></svg></div>
+          <h3>Hawaiana</h3><p>Dulce, salada y sin pedir permiso.</p><p class="mono sab-ing">jamón · piña</p>
+          <a class="btn btn-p btn-sm" data-wa data-msg="Hola Gigio's, quiero una pizza Hawaiana" href="#contacto">Pedir una Hawaiana</a></article>
+        <article class="sab-card sc-2"><span class="num-g" aria-hidden="true">2</span>
+          <div class="sab-pz"><svg class="pizza giro" data-pizza='{"s":32,"i":["salami","aceituna","pimiento"]}' viewBox="-300 -300 600 600" role="img" aria-label="Ilustración referencial de pizza Italiana"><circle r="285" fill="#E8B456"/></svg></div>
+          <h3>Italiana</h3><p>Un clásico que nunca falla.</p><p class="mono sab-ing">salami · aceituna · pimiento</p>
+          <a class="btn btn-p btn-sm" data-wa data-msg="Hola Gigio's, quiero una pizza Italiana" href="#contacto">Pedir una Italiana</a></article>
+        <article class="sab-card sc-3"><span class="num-g" aria-hidden="true">3</span>
+          <div class="sab-pz"><svg class="pizza giro" data-pizza='{"s":33,"i":["chorizo","jalapeno","cebolla"]}' viewBox="-300 -300 600 600" role="img" aria-label="Ilustración referencial de pizza Mexicana"><circle r="285" fill="#E8B456"/></svg></div>
+          <h3>Mexicana</h3><p>Para quien quiere sabor con carácter.</p><p class="mono sab-ing">chorizo · jalapeño · cebolla</p>
+          <a class="btn btn-p btn-sm" data-wa data-msg="Hola Gigio's, quiero una pizza Mexicana" href="#contacto">Pedir una Mexicana</a></article>
+        <article class="sab-card sc-4"><span class="num-g" aria-hidden="true">4</span>
+          <div class="sab-pz"><svg class="pizza giro" data-pizza='{"s":34,"i":["peperoni"]}' viewBox="-300 -300 600 600" role="img" aria-label="Ilustración referencial de pizza de Peperoni"><circle r="285" fill="#E8B456"/></svg></div>
+          <h3>Peperoni</h3><p>La de toda la vida, doradita y crujiente.</p><p class="mono sab-ing">peperoni</p>
+          <a class="btn btn-p btn-sm" data-wa data-msg="Hola Gigio's, quiero una pizza de Peperoni" href="#contacto">Pedir una Peperoni</a></article>
+        <article class="sab-card sc-5"><span class="num-g" aria-hidden="true">5</span>
+          <div class="sab-pz"><svg class="pizza giro" data-pizza='{"s":35,"i":["champinon","pimiento","cebolla","aceituna"]}' viewBox="-300 -300 600 600" role="img" aria-label="Ilustración referencial de pizza Vegetariana"><circle r="285" fill="#E8B456"/></svg></div>
+          <h3>Vegetariana</h3><p>Colorida, ligera y con mucho sabor.</p><p class="mono sab-ing">champiñón · pimiento · cebolla · aceituna</p>
+          <a class="btn btn-p btn-sm" data-wa data-msg="Hola Gigio's, quiero una pizza Vegetariana" href="#contacto">Pedir una Vegetariana</a></article>
+        <article class="sab-card sc-6"><span class="num-g" aria-hidden="true">6</span>
+          <div class="sab-pz"><svg class="pizza giro" data-pizza='{"s":36,"i":["salami","jamon","salchicha","tocino"]}' viewBox="-300 -300 600 600" role="img" aria-label="Ilustración referencial de pizza de Carnes frías"><circle r="285" fill="#E8B456"/></svg></div>
+          <h3>Carnes frías</h3><p>Para el antojo carnívoro.</p><p class="mono sab-ing">salami · jamón · salchicha · tocino</p>
+          <a class="btn btn-p btn-sm" data-wa data-msg="Hola Gigio's, quiero una pizza de Carnes frías" href="#contacto">Pedir una de Carnes frías</a></article>
+      </div>
+    </div>
+    <p class="mono sab-pie wrap"><span class="sab-hint">Desliza →</span> Ilustraciones referenciales. Pregunta por los ingredientes de cada sabor al pedir.</p>
+  </div>
+</section>
+
+<!-- ================= 8 · ARMADOR ================= -->
+<section class="sec arm" id="armador" aria-labelledby="t-arm" style="--prev:var(--sol)">
+  <div class="wrap">
+    <p class="mono etq-sec rev">07 / ARMADOR</p>
+    <h2 id="t-arm" class="rev">Arma tu pizza. <span class="pincel">Tú mandas.</span></h2>
+    <p class="arm-sub rev">Elige el tamaño, toca tus ingredientes y mírala armarse. Luego mándala por WhatsApp y nosotros nos encargamos.</p>
+    <div class="arm-grid">
+      <div class="arm-vis rev">
+        <div class="arm-aura" aria-hidden="true"></div>
+        <div class="arm-escala" id="arm-escala">
+          <div class="arm-giro" id="arm-giro">
+            <svg class="pizza" id="p-armador" data-pizza='{"s":41,"i":["peperoni"],"deco":true}' viewBox="-300 -300 600 600" role="img" aria-label="Tu pizza armada con los ingredientes que elijas"><circle r="285" fill="#E8B456"/></svg>
+          </div>
+        </div>
+        <span class="arm-badge mono" id="arm-badge"><b id="arm-nb">1</b> ingredientes</span>
+      </div>
+      <div class="arm-panel rev">
+        <fieldset class="seg" id="seg-tam">
+          <legend class="mono">1 · Tamaño</legend>
+          <label><input type="radio" name="tam" value="chica"><span><b>Chica</b><small>25 cm · $120</small></span></label>
+          <label><input type="radio" name="tam" value="mediana"><span><b>Mediana</b><small>35 cm · $180</small></span></label>
+          <label><input type="radio" name="tam" value="grande" checked><span><b>Grande</b><small>41 cm · $220</small></span></label>
+        </fieldset>
+        <fieldset class="ings-sel">
+          <legend class="mono">2 · Tus ingredientes</legend>
+          <div class="ing-chips" id="ing-chips"></div>
+        </fieldset>
+        <div class="resumen" id="resumen" aria-live="polite">
+          <p class="res-t" id="res-t"></p>
+          <p class="res-precio">$<span id="res-precio">220</span></p>
+          <p class="mono res-nota">Precio por tamaño según la carta. Los detalles se confirman por WhatsApp.</p>
+        </div>
+        <div class="arm-btns">
+          <button type="button" class="btn btn-p" id="arm-pedir" data-wa-js>Pedir mi pizza por WhatsApp</button>
+          <button type="button" class="btn btn-s btn-s--osc btn-sm" id="arm-sorp">Sorpréndeme</button>
+          <button type="button" class="btn btn-s btn-s--osc btn-sm" id="arm-limpiar">Limpiar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 9 · CÓMO PEDIR ================= -->
+<section class="sec pedir" id="pedir" aria-labelledby="t-ped" style="--prev:var(--noche)">
+  <div class="wrap">
+    <p class="mono etq-sec rev">08 / CÓMO PEDIR</p>
+    <h2 id="t-ped" class="rev">Pedir es más fácil que <span class="pincel">decidir el sabor</span>.</h2>
+    <div class="ruta-box" id="ruta-box">
+      <svg class="ruta ruta--h" id="ruta-h" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true">
+        <path class="camino" d="M10 120 C110 120 140 40 220 50 S330 130 440 110 S540 40 620 52 S730 130 820 112 S930 40 1000 54 S1130 120 1190 70" />
+        <path class="trazo" d="M10 120 C110 120 140 40 220 50 S330 130 440 110 S540 40 620 52 S730 130 820 112 S930 40 1000 54 S1130 120 1190 70" />
+      </svg>
+      <svg class="ruta ruta--v" id="ruta-v" viewBox="0 0 70 640" preserveAspectRatio="none" aria-hidden="true">
+        <path class="camino" d="M35 6 C60 60 60 100 35 150 S10 230 35 300 S60 380 35 450 S12 540 35 634" />
+        <path class="trazo" d="M35 6 C60 60 60 100 35 150 S10 230 35 300 S60 380 35 450 S12 540 35 634" />
+      </svg>
+      <div class="moto" id="moto" aria-hidden="true">
+        <svg viewBox="0 0 120 70" width="84" height="49">
+          <g class="lineas"><path d="M2 20h26M6 32h22M0 44h24" stroke="#0C5B43" stroke-width="3" stroke-linecap="round"/></g>
+          <path d="M46 40l14-20h16l8 12h14" fill="none" stroke="#0C5B43" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M52 40h28l8-8" fill="none" stroke="#FFD21F" stroke-width="6" stroke-linecap="round"/>
+          <rect x="56" y="6" width="26" height="12" rx="3" fill="#FFD21F" stroke="#0C5B43" stroke-width="2.5"/>
+          <g class="rueda"><circle cx="46" cy="52" r="11" fill="#FFF6DC" stroke="#0A2A20" stroke-width="4"/><path d="M46 44v16M38 52h16" stroke="#0A2A20" stroke-width="2.5"/></g>
+          <g class="rueda"><circle cx="100" cy="52" r="11" fill="#FFF6DC" stroke="#0A2A20" stroke-width="4"/><path d="M100 44v16M92 52h16" stroke="#0A2A20" stroke-width="2.5"/></g>
+        </svg>
+      </div>
+      <ol class="nodos">
+        <li class="nodo" data-f=".14"><span class="nodo-n">1</span><div class="nodo-t"><h3>Escoge tu pizza</h3><p>Elige tamaño y sabor, o arma la tuya con tu ingrediente favorito.</p></div></li>
+        <li class="nodo" data-f=".5"><span class="nodo-n">2</span><div class="nodo-t"><h3>Escríbenos por WhatsApp</h3><p>Un mensaje y listo. También puedes llamar al <a href="tel:+523317163161">33 1716 3161</a>.</p></div></li>
+        <li class="nodo" data-f=".88"><span class="nodo-n">3</span><div class="nodo-t"><h3>Recíbela en tu puerta</h3><p>Servicio a domicilio, directo desde Gigio's, frente a la Plaza del Refugio.</p></div><i class="caja" aria-hidden="true">🍕</i></li>
+      </ol>
+    </div>
+    <div class="pedir-cta rev"><a class="btn btn-p" data-wa data-msg="Hola Gigio's, quiero empezar mi pedido" href="#contacto">Empezar mi pedido</a></div>
+  </div>
+</section>
+
+<!-- ================= 10 · NÚMEROS ================= -->
+<section class="sec nums" id="numeros" aria-labelledby="t-num" style="--prev:var(--crema)">
+  <div class="fantasma" aria-hidden="true"><span id="fantasma">ROMANA</span></div>
+  <div class="wrap">
+    <h2 id="t-num" class="mono nums-h rev">Gigio's en números</h2>
+    <div class="nums-grid" data-stag="120">
+      <div class="num rev"><b class="cifra odo" data-n="3" aria-label="3">3</b><p>tamaños, de personal a 41 cm</p></div>
+      <div class="num rev"><b class="cifra odo" data-n="12" aria-label="12">12</b><p>ingredientes para armar la tuya</p></div>
+      <div class="num rev"><b class="cifra odo" data-n="6" aria-label="6">6</b><p>sabores de la casa</p></div>
+      <div class="num rev"><b class="cifra odo" data-n="1" aria-label="1">1</b><p>mensaje de WhatsApp para pedir</p></div>
+    </div>
+    <p class="remate rev"><span class="pincel">Buen sabor, siempre…</span></p>
+    <div class="nums-cta rev"><a class="btn btn-p" data-wa data-msg="Hola Gigio's, quiero mi pizza" href="#contacto">Quiero mi pizza</a></div>
+  </div>
+</section>
+
+<!-- ================= 11 · UBICACIÓN Y PEDIDO ================= -->
+<section class="sec ubi" id="ubicacion" aria-labelledby="t-ubi" style="--prev:var(--bosque)">
+  <div class="wrap">
+    <p class="mono etq-sec rev">09 / UBICACIÓN</p>
+    <h2 id="t-ubi" class="rev">Aquí nos encuentras. <span class="pincel">O escríbenos y te la llevamos.</span></h2>
+    <div class="ubi-grid">
+      <div class="ubi-mapa rev">
+        <figure class="mapa">
+          <svg viewBox="0 0 600 460" role="img" aria-label="Mapa ilustrativo: Gigio's Pizzeria frente a la Plaza del Refugio, en Lázaro Cárdenas 78">
+            <rect width="600" height="460" fill="#F7E8BA"/>
+            <g stroke="#0A2A20" stroke-opacity=".1" stroke-width="14" fill="none" stroke-linecap="round">
+              <path d="M0 90H600M0 230H600M0 380H600M110 0V460M300 0V460M480 0V460"/>
+            </g>
+            <g stroke="#0A2A20" stroke-opacity=".08" stroke-width="5" fill="none">
+              <path d="M0 160H600M0 300H600M200 0V460M390 0V460M560 0V460"/>
+            </g>
+            <rect x="320" y="104" width="150" height="112" rx="18" fill="#0C5B43"/>
+            <g fill="#2F8F46"><circle cx="345" cy="130" r="12"/><circle cx="380" cy="190" r="14"/><circle cx="430" cy="128" r="12"/><circle cx="446" cy="186" r="11"/><circle cx="398" cy="156" r="10"/></g>
+            <text x="395" y="164" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#FFF6DC" opacity=".0">Plaza</text>
+            <text x="395" y="98" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#0A2A20">PLAZA DEL REFUGIO</text>
+            <path class="ruta-pt" d="M30 400 C120 390 160 320 210 300 S290 252 300 230" fill="none" stroke="#E2412A" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14"/>
+            <g transform="translate(300 230)">
+              <circle class="onda" r="18" fill="none" stroke="#0C5B43" stroke-width="3"/>
+              <circle class="onda o2" r="18" fill="none" stroke="#0C5B43" stroke-width="3"/>
+              <circle class="onda o3" r="18" fill="none" stroke="#0C5B43" stroke-width="3"/>
+              <path d="M0 0C-16-22-26-34-26-46a26 26 0 0 1 52 0C26-34 16-22 0 0Z" transform="translate(0 -4)" fill="#FFD21F" stroke="#0A2A20" stroke-width="3"/>
+              <circle cx="0" cy="-50" r="9" fill="#0C5B43"/>
+            </g>
+            <text x="300" y="268" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="18" fill="#0A2A20">Gigio's · Lázaro Cárdenas #78</text>
+          </svg>
+          <figcaption class="mono">Mapa ilustrativo</figcaption>
+        </figure>
+        <address class="dir">
+          <p><b>Lázaro Cárdenas #78, Col. El Refugio, Del Valle</b><br>Frente a la Plaza del Refugio</p>
+          <div class="dir-btns">
+            <a class="btn btn-s btn-s--cl" href="https://www.google.com/maps/search/?api=1&amp;query=L%C3%A1zaro+C%C3%A1rdenas+78+El+Refugio+Tlajomulco+de+Z%C3%BA%C3%B1iga+Jalisco" target="_blank" rel="noopener">Cómo llegar</a>
+            <a class="btn btn-s btn-s--cl" href="tel:+523317163161">Llamar al 33 1716 3161</a>
+          </div>
+        </address>
+      </div>
+
+      <form class="form rev" id="contacto" novalidate>
+        <h3>Cuéntanos qué se te antoja</h3>
+        <div class="fld"><input id="f-nombre" name="nombre" type="text" placeholder=" " autocomplete="name" required><label for="f-nombre">Nombre*</label><i class="subr"></i><span class="err" id="e-nombre"></span></div>
+        <div class="fld"><textarea id="f-antojo" name="antojo" rows="3" placeholder="Ej. Una grande de peperoni con jalapeño" required></textarea><label for="f-antojo">¿Qué se te antoja?*</label><i class="subr"></i><span class="err" id="e-antojo"></span></div>
+        <div class="fld fld-sel"><select id="f-tam" name="tamano"><option>Aún no lo sé</option><option>Chica (25 cm)</option><option>Mediana (35 cm)</option><option>Grande (41 cm)</option></select><label for="f-tam">Tamaño</label><i class="subr"></i></div>
+        <label class="switch"><input type="checkbox" id="f-dom" checked><span class="sw" aria-hidden="true"></span><span>A domicilio</span></label>
+        <div class="fld" id="fld-dir"><input id="f-dir" name="direccion" type="text" placeholder=" " autocomplete="street-address"><label for="f-dir">Dirección de entrega</label><i class="subr"></i></div>
+        <button class="btn btn-p btn-block" type="submit" id="f-enviar" data-wa-js>Enviar mi pedido por WhatsApp</button>
+        <p class="form-estado mono" id="f-estado" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 12 · CIERRE ================= -->
+<section class="sec cierre" id="cierre" aria-labelledby="t-cie" style="--prev:var(--crema)">
+  <div class="cie-bg" aria-hidden="true">
+    <svg class="cie-pizza" viewBox="-300 -300 600 600"><g fill="none" stroke="#FFF6DC" stroke-opacity=".2" stroke-width="3"><circle r="285"/><circle r="250"/><path d="M0 0L285 0M0 0L201.5 201.5M0 0L0 285M0 0L-201.5 201.5M0 0L-285 0M0 0L-201.5 -201.5M0 0L0 -285M0 0L201.5 -201.5"/></g></svg>
+  </div>
+  <div class="wrap cie-in">
+    <h2 id="t-cie" class="rev">¿Se te antojó?</h2>
+    <p class="cie-sub rev">Un mensaje y tu pizza estilo romana empieza a hornearse.</p>
+    <div class="cie-btn rev">
+      <span class="anillo a1"></span><span class="anillo a2"></span><span class="anillo a3"></span>
+      <a class="btn btn-p btn-xl" data-wa data-msg="Hola Gigio's, quiero mi pizza ahora" href="#contacto">Sí, quiero mi pizza ahora</a>
+    </div>
+    <p class="cie-tel rev">o llámanos al <a href="tel:+523317163161">33 1716 3161</a></p>
+  </div>
+  <footer class="pie">
+    <div class="wrap pie-grid">
+      <div class="pie-marca">
+        <img src="assets/logo.jpg" width="72" height="72" alt="Logotipo de Gigio's Pizzeria" loading="lazy" decoding="async">
+        <div><p class="pie-n">Gigio's Pizzeria</p><p class="pie-lema">Buen sabor, siempre…</p></div>
+      </div>
+      <nav class="pie-nav" aria-label="Enlaces del pie">
+        <a href="#carta">Carta</a><a href="#sabores">Sabores</a><a href="#armador">Armador</a><a href="#pedir">Cómo pedir</a><a href="#ubicacion">Ubicación</a>
+      </nav>
+      <div class="pie-dir">
+        <p>Lázaro Cárdenas #78, Col. El Refugio, Del Valle<br>Frente a la Plaza del Refugio</p>
+        <p>Pedidos por WhatsApp y teléfono</p>
+      </div>
+    </div>
+    <div class="wordmark rev" id="wordmark" aria-hidden="true"><span class="l"><i>G</i></span><span class="l"><i>I</i></span><span class="l"><i>G</i></span><span class="l"><i>I</i></span><span class="l"><i>O</i></span><span class="l"><i>'</i></span><span class="l"><i>S</i></span></div>
+    <div class="wrap pie-base">
+      <p class="mono">© 2026 Gigio's Pizzeria</p>
+      <a class="btn btn-s btn-s--osc btn-sm" href="#top" id="arriba">Volver arriba ↑</a>
+    </div>
+  </footer>
+</section>
+
+</main>
+
+<!-- ================= WHATSAPP FLOTANTE ================= -->
+<div class="wa-flot" id="wa-flot">
+  <span class="wa-globo" id="wa-globo">¿Pedimos? Escríbenos</span>
+  <a class="wa-btn" data-wa data-msg="Hola Gigio's, quiero hacer un pedido" href="#contacto" aria-label="Escribir a Gigio's por WhatsApp">
+    <span class="wa-pulso" aria-hidden="true"></span>
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M16.04 3C9.4 3 4 8.4 4 15.04c0 2.12.55 4.18 1.6 6L4 28l7.1-1.86a12 12 0 0 0 4.94 1.04C22.68 27.18 28 21.78 28 15.04 28 8.4 22.68 3 16.04 3Zm0 21.9a9.9 9.9 0 0 1-5.04-1.38l-.36-.22-4.2 1.1 1.12-4.1-.24-.38a9.86 9.86 0 0 1-1.52-5.28c0-5.46 4.44-9.9 9.9-9.9 5.44 0 9.86 4.44 9.86 9.9 0 5.46-4.42 10.26-9.52 10.26Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48a9 9 0 0 1-1.66-2.06c-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.48.7.3 1.26.5 1.69.63.7.23 1.35.2 1.86.12.57-.08 1.76-.72 2-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
+  </a>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
