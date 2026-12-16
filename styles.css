@@ -318,6 +318,8 @@ html.js .tam.in .circ{transform:none;opacity:1;transition:transform 1.1s cubic-b
 .bc-d{background:var(--papel);color:var(--tinta);border:1px solid rgba(10,42,32,.12)}
 .bc-e{background:var(--tomate);color:var(--crema)}
 .bc-f{background:var(--bosque-2);color:var(--crema);justify-content:flex-end}
+.bc-g{background:var(--madera);color:var(--crema)}
+.bc-g .bc-precio{color:var(--sol)}
 .bc-txt{display:flex;flex-direction:column;gap:8px;align-items:flex-start;position:relative;z-index:1}
 .bc-precio{font:800 2.6rem/1 var(--f-t);letter-spacing:-.03em}
 .bc-c .bc-precio{color:var(--sol)}
@@ -330,6 +332,7 @@ html.js .tam.in .circ{transform:none;opacity:1;transition:transform 1.1s cubic-b
 .bc-foto--b{aspect-ratio:205/175;width:min(60%,200px)}
 .bc-foto--c{aspect-ratio:300/225}
 .bc-foto--e{aspect-ratio:190/110;width:min(70%,190px)}
+.bc-foto--g{aspect-ratio:4/3;width:min(70%,260px)}
 .mask img{width:100%;height:100%;object-fit:cover;filter:saturate(1.12) contrast(1.05);transform:translateY(calc(var(--py,0)*1%)) scale(1.1)}
 .bc-foto--a img{object-position:80% 50%}
 .bc-foto--c img{object-position:75% 65%;transform:translateY(calc(var(--py,0)*1%)) scale(1.12)}
@@ -353,6 +356,9 @@ html.js .in .mask{clip-path:inset(0);transition:clip-path 1s var(--ease) .3s}
   .bento{grid-template-columns:1fr 1fr}
   .bc-a{grid-column:1/-1}
   .bc-d{grid-column:1/-1}
+  .bc-g{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) min(40%,340px);align-items:center;gap:24px}
+  .bc-g .mask{margin:0;width:100%}
+  .bc-g h3{font-size:clamp(2rem,4.6vw,3.2rem)}
 }
 @media (min-width:1024px){
   .bento{grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(230px,auto)}
@@ -363,6 +369,7 @@ html.js .in .mask{clip-path:inset(0);transition:clip-path 1s var(--ease) .3s}
   .bc-d{grid-column:1/6;grid-row:3}
   .bc-e{grid-column:6/10;grid-row:3}
   .bc-f{grid-column:10/13;grid-row:3}
+  .bc-g{grid-row:4}
   .bc-b .bc-txt,.bc-c .bc-txt{max-width:56%}
   .bc-b .mask,.bc-c .mask,.bc-e .mask{position:absolute;right:14px;bottom:14px;margin:0}
   .bc-b .mask{width:36%}
